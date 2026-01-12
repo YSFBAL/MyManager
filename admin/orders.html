@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Commandes | Admin</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./orders.css" />
+</head>
+<body>
+  <div class="page">
+    <div id="sidebar"></div>
+    <main class="az-main">
+      <div id="navbar"></div>
+
+      <div class="az-card">
+        <div class="az-row" style="justify-content:space-between">
+          <h3 style="margin:0">Commandes</h3>
+          <button class="az-btn" id="export">Export CSV</button>
+        </div>
+        <p class="muted" style="margin:6px 0 0">Liaison dynamique : client + produits.</p>
+      </div>
+
+      <div class="az-card">
+        <table class="az-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Date</th><th>Client</th><th>Produits</th><th>Status</th><th>Total</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./orders.js"></script>
+</body>
+</html>

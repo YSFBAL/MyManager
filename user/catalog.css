@@ -1,0 +1,6 @@
+.card-prod{
+  grid-column: span 4;
+}
+@media (max-width:980px){ .card-prod{grid-column:span 12} }
+.prod-title{margin:0;font-size:16px}
+.prod-meta{margin:6px 0 0;color:var(--muted);font-size:12px}

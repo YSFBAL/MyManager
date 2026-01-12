@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Produits | Admin</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./products.css" />
+</head>
+<body>
+  <div class="page">
+    <div id="sidebar"></div>
+    <main class="az-main">
+      <div id="navbar"></div>
+
+      <div class="az-card">
+        <div class="az-row" style="justify-content:space-between">
+          <h3 style="margin:0">Produits</h3>
+          <button class="az-btn primary" id="add">+ Ajouter</button>
+        </div>
+
+        <div id="formBox" style="display:none;margin-top:12px">
+          <div class="az-grid">
+            <div class="az-field col-6">
+              <label>Nom</label>
+              <input id="name" />
+            </div>
+            <div class="az-field col-6">
+              <label>Catégorie</label>
+              <select id="cat"></select>
+            </div>
+            <div class="az-field col-4">
+              <label>Prix</label>
+              <input id="price" type="number" min="0" step="0.01" />
+            </div>
+            <div class="az-field col-4">
+              <label>Stock</label>
+              <input id="stock" type="number" min="0" step="1" />
+            </div>
+            <div class="az-field col-4">
+              <label>Status</label>
+              <select id="status">
+                <option value="active">active</option>
+                <option value="hidden">hidden</option>
+              </select>
+            </div>
+            <div class="az-field col-12">
+              <label>Images</label>
+              <input id="images" type="file" accept="image/*" multiple />
+<p class="muted" style="margin:6px 0 0">
+ 
+</p>
+            </div>
+          </div>
+          <div class="az-row" style="justify-content:flex-end;margin-top:10px">
+            <button class="az-btn" id="cancel">Annuler</button>
+            <button class="az-btn primary" id="save">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="az-card">
+        <table class="az-table">
+          <th>Image</th>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Stock</th>
+          <th>Catégorie</th>
+          <th>Action</th>
+        <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./products.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catégories | Admin</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./categories.css" />
+</head>
+<body>
+  <div class="page">
+    <div id="sidebar"></div>
+    <main class="az-main">
+      <div id="navbar"></div>
+
+      <div class="az-card">
+        <div class="az-row" style="justify-content:space-between">
+          <h3 style="margin:0">Catégories</h3>
+          <button class="az-btn primary" id="add">+ Ajouter</button>
+        </div>
+
+        <div id="formBox" style="display:none;margin-top:12px">
+          <div class="az-field">
+            <label>Nom</label>
+            <input id="name" />
+          </div>
+          <div class="az-row" style="justify-content:flex-end;margin-top:10px">
+            <button class="az-btn" id="cancel">Annuler</button>
+            <button class="az-btn primary" id="save">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="az-card">
+        <table class="az-table">
+          <thead><tr><th>ID</th><th>Nom</th><th>Action</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./categories.js"></script>
+</body>
+</html>

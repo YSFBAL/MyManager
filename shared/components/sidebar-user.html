@@ -1,0 +1,204 @@
+<head>
+    <style>
+        /* Styles de la sidebar fixe */
+        .az-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: linear-gradient(180deg, #2c3e50 0%, #1a2530 100%);
+            color: white;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        /* Style du brand/logo */
+        .az-brand {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .az-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .az-brand h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .az-brand p {
+            font-size: 14px;
+            color: #a0aec0;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .az-nav {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .az-nav a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            color: #cbd5e0;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            background: transparent;
+        }
+
+        .az-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .az-nav a span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .az-nav a span:last-child {
+            opacity: 0.5;
+            font-size: 18px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .az-nav a:hover span:last-child {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* Compteur du panier */
+        #navCartCount {
+            color: #4299e1;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                margin-left: 0;
+            }
+            
+            .az-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                box-shadow: none;
+            }
+            
+            .az-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .az-nav a {
+                flex: 1;
+                min-width: 140px;
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .az-nav a span:last-child {
+                display: none;
+            }
+        }
+
+        /* Animation d'entrée */
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .az-sidebar {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* Scrollbar personnalisée */
+        .az-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .az-sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .az-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .az-sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Contenu principal (exemple) */
+        .main-content {
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        .main-content h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .main-content p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<aside class="az-sidebar">
+  <div class="az-brand">
+    <div class="az-logo">MM</div>
+    <div>
+      <h1 data-i18n="app.name">MyManager</h1>
+      <p>User Panel</p>
+    </div>
+  </div>
+
+  <nav class="az-nav">
+    <a href="./catalog.html"><span data-i18n="nav.catalog">Catalogue</span><span>→</span></a>
+    <a href="./cart.html"><span data-i18n="nav.cart">Panier(<span id="navCartCount">0</span>)</span><span>→</span></a>
+    <a href="./orders.html"><span data-i18n="nav.myorders">Mes commandes</span><span>→</span></a>
+    <a href="./profile.html"><span data-i18n="nav.profile">Profil</span><span>→</span></a>
+  </nav>
+</aside>

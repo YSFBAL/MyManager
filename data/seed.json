@@ -1,0 +1,231 @@
+{
+  "users": [
+    {
+      "id": "u_admin",
+      "role": "admin",
+      "name": "Admin",
+      "email": "admin@mymanager.com",
+      "password": "admin123",
+      "avatar": "",
+      "createdAt": "2026-01-09T10:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {"id": "cat_1","name": "Électronique"},
+    {"id": "cat_2","name": "Accessoires"},
+    { "id": "cat_3", "name": "Gaming" },
+    { "id": "cat_4", "name": "Informatique" },
+    { "id": "cat_5", "name": "Audio" },
+    { "id": "cat_6", "name": "Smartphones" },
+    { "id": "cat_7", "name": "Maison connectée" },
+    { "id": "cat_8", "name": "Bureautique" },
+    { "id": "cat_9", "name": "Réseau" },
+    { "id": "cat_10", "name": "Stockage" }
+  ],
+  "products": [
+    {
+      "id": "p_1",
+      "categoryId": "cat_1",
+      "name": "Casque Audio",
+      "price": 299,
+      "stock": 15,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-09T10:00:00.000Z"
+    },
+    {
+      "id": "p_2",
+      "categoryId": "cat_2",
+      "name": "Souris Gaming",
+      "price": 79,
+      "stock": 40,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-09T10:00:00.000Z"
+    },
+    {
+      "id": "p_3",
+      "categoryId": "cat_3",
+      "name": "Souris Gaming Pro",
+      "price": 299,
+      "stock": 30,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-03T10:00:00Z"
+    },
+    {
+      "id": "p_4",
+      "categoryId": "cat_2",
+      "name": "PC Portable i7",
+      "price": 10999,
+      "stock": 5,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-04T10:00:00Z"
+    },
+    {
+      "id": "p_5",
+      "categoryId": "cat_2",
+      "name": "Écran 27 pouces 144Hz",
+      "price": 2899,
+      "stock": 8,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-05T10:00:00Z"
+    },
+    {
+      "id": "p_6",
+      "categoryId": "cat_5",
+      "name": "Casque Audio Bluetooth",
+      "price": 799,
+      "stock": 25,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-06T10:00:00Z"
+    },
+    {
+      "id": "p_7",
+      "categoryId": "cat_6",
+      "name": "Smartphone Android Pro",
+      "price": 4999,
+      "stock": 12,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-07T10:00:00Z"
+    },
+    {
+      "id": "p_8",
+      "categoryId": "cat_6",
+      "name": "iPhone Series X",
+      "price": 12999,
+      "stock": 6,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-08T10:00:00Z"
+    },
+    {
+      "id": "p_9",
+      "categoryId": "cat_10",
+      "name": "Disque Dur Externe 1To",
+      "price": 899,
+      "stock": 40,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-09T10:00:00Z"
+    },
+    {
+      "id": "p_10",
+      "categoryId": "cat_10",
+      "name": "SSD NVMe 512Go",
+      "price": 1099,
+      "stock": 22,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+
+    {
+      "id": "p_11",
+      "categoryId": "cat_7",
+      "name": "Caméra de Surveillance WiFi",
+      "price": 699,
+      "stock": 18,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-11T10:00:00Z"
+    },
+    {
+      "id": "p_12",
+      "categoryId": "cat_7",
+      "name": "Ampoule Connectée RGB",
+      "price": 149,
+      "stock": 60,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-12T10:00:00Z"
+    },
+    {
+      "id": "p_13",
+      "categoryId": "cat_8",
+      "name": "Imprimante Laser",
+      "price": 2399,
+      "stock": 7,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-13T10:00:00Z"
+    },
+    {
+      "id": "p_14",
+      "categoryId": "cat_8",
+      "name": "Scanner Professionnel",
+      "price": 1899,
+      "stock": 4,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-14T10:00:00Z"
+    },
+    {
+      "id": "p_15",
+      "categoryId": "cat_9",
+      "name": "Routeur WiFi 6",
+      "price": 999,
+      "stock": 14,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-15T10:00:00Z"
+    },
+    {
+      "id": "p_16",
+      "categoryId": "cat_9",
+      "name": "Switch Réseau 8 ports",
+      "price": 349,
+      "stock": 20,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-16T10:00:00Z"
+    },
+    {
+      "id": "p_17",
+      "categoryId": "cat_4",
+      "name": "Sacoche PC Portable",
+      "price": 199,
+      "stock": 50,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-17T10:00:00Z"
+    },
+    {
+      "id": "p_18",
+      "categoryId": "cat_4",
+      "name": "Hub USB-C 7 en 1",
+      "price": 399,
+      "stock": 35,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-18T10:00:00Z"
+    },
+    {
+      "id": "p_19",
+      "categoryId": "cat_5",
+      "name": "Enceinte Bluetooth",
+      "price": 549,
+      "stock": 28,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-19T10:00:00Z"
+    },
+    {
+      "id": "p_20",
+      "categoryId": "cat_1",
+      "name": "Carte Graphique RTX",
+      "price": 8499,
+      "stock": 3,
+      "images": [],
+      "status": "active",
+      "createdAt": "2026-01-20T10:00:00Z"
+    }
+  ],
+  "orders": [],
+  "orderItems": [],
+  "invoices": []
+}

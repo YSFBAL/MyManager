@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Signup | MyManager</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./signup.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="az-card auth-card">
+      <h2 data-i18n="auth.signup">Inscription</h2>
+      <p class="muted">Créer un compte client (avec photo).</p>
+
+      <form id="form">
+        <div class="az-field">
+          <label>Nom complet</label>
+          <input type="text" name="name" required />
+        </div>
+
+        <div class="az-field">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+
+        <div class="az-field">
+          <label>Mot de passe</label>
+          <input type="password" name="password" minlength="6" required />
+        </div>
+
+        <div class="az-field">
+          <label>Photo de profil</label>
+          <input type="file" name="avatar" accept="image/*" />
+        </div>
+
+        <div class="az-row" style="justify-content:space-between;margin-top:12px">
+          <a class="az-btn ghost" href="./login.html">← Login</a>
+          <button class="az-btn primary" type="submit">Créer</button>
+        </div>
+
+        <div id="msg" class="muted" style="margin-top:10px"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./signup.js"></script>
+</body>
+</html>

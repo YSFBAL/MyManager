@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Admin | MyManager</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div id="sidebar"></div>
+    <main class="az-main">
+      <div id="navbar"></div>
+
+      <div class="az-grid">
+        <div class="az-kpi col-3">
+          <div class="label">Total clients</div>
+          <div class="value" id="kpiClients">0</div>
+        </div>
+        <div class="az-kpi col-3">
+          <div class="label">Total commandes</div>
+          <div class="value" id="kpiOrders">0</div>
+        </div>
+        <div class="az-kpi col-3">
+          <div class="label">En attente</div>
+          <div class="value" id="kpiPending">0</div>
+        </div>
+        <div class="az-kpi col-3">
+          <div class="label">Revenu total</div>
+          <div class="value" id="kpiRevenue">0</div>
+        </div>
+
+        <div class="az-card col-6">
+          <h3 style="margin:0">Commandes (statuts)</h3>
+          <canvas id="pie"></canvas>
+        </div>
+
+        <div class="az-card col-6">
+          <h3 style="margin:0">Revenu (par jour)</h3>
+          <canvas id="line"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

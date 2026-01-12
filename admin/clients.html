@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clients | Admin</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./clients.css" />
+</head>
+<body>
+  <div class="page">
+    <div id="sidebar"></div>
+    <main class="az-main">
+      <div id="navbar"></div>
+
+      <div class="az-card">
+        <div class="az-row" style="justify-content:space-between">
+          <h3 style="margin:0">Clients</h3>
+          <input id="q" class="az-btn" placeholder="Rechercher..." style="min-width:220px">
+        </div>
+      </div>
+
+      <div class="az-card">
+        <table class="az-table">
+          <thead><tr><th>Avatar</th><th>Nom</th><th>Email</th><th>Date</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./clients.js"></script>
+</body>
+</html>

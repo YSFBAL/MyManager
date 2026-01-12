@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"> 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catalogue | MyManager</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./catalog.css" />
+</head>
+<body>
+  <div class="page">
+    <div id="sidebar"></div>
+
+    <main class="az-main">
+      <div id="navbar"></div>
+
+      <div class="az-card">
+        <div class="az-row" style="justify-content:space-between">
+          <div>
+            <h3 style="margin:0">Catalogue</h3>
+            <p class="muted" style="margin:6px 0 0">Recherche + tri + filtres</p>
+          </div>
+          <div class="az-row">
+            <input id="q" placeholder="Rechercher..." class="az-btn" style="min-width:220px" />
+            <select id="sort" class="az-btn">
+              <option value="new">Nouveaux</option>
+              <option value="price_asc">Prix ↑</option>
+              <option value="price_desc">Prix ↓</option>
+            </select>
+            <select id="cat" class="az-btn">
+              <option value="">Toutes catégories</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="az-grid" id="grid" style="margin-top:12px"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./catalog.js"></script>
+</body>
+</html>

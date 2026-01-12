@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login | MyManager</title>
+  <link rel="stylesheet" href="../shared/css/reset.css" />
+  <link rel="stylesheet" href="../shared/css/theme-az.css" />
+  <link rel="stylesheet" href="./login.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="az-card auth-card">
+      <h2 data-i18n="auth.login">Connexion</h2>
+      <p class="muted"></p>
+
+      <form id="form">
+        <div class="az-field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="ex: mehdi@mail.com" required />
+        </div>
+
+        <div class="az-field">
+          <label>Mot de passe</label>
+          <input type="password" name="password" placeholder="••••••••" required />
+        </div>
+
+        <div class="az-row" style="justify-content:space-between;margin-top:12px">
+          <a class="az-btn ghost" href="./signup.html" data-i18n="auth.signup">Inscription</a>
+          <button class="az-btn primary" type="submit">Se connecter</button>
+        </div>
+
+        <div id="msg" class="muted" style="margin-top:10px"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./login.js"></script>
+</body>
+</html>

@@ -1,1 +1,78 @@
 .avatar-sm{width:38px;height:38px;border-radius:12px;border:1px solid var(--border)}
+
+/* =========================
+   AZ DRAWER (fade + slide)
+   ========================= */
+.az-drawer{
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 9999;
+}
+.az-drawer.is-open{ display: block; }
+
+.az-drawer-backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.az-drawer-panel{
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(460px, 92vw);
+  background: var(--az-card, #111);
+  border-left: 1px solid rgba(255,255,255,.08);
+  transform: translateX(18px);
+  opacity: 0;
+  transition: transform .22s ease, opacity .22s ease;
+  padding: 16px;
+  overflow: auto;
+}
+
+.az-drawer.is-open .az-drawer-backdrop{ opacity: 1; }
+.az-drawer.is-open .az-drawer-panel{
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.az-drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 12px;
+}
+.az-drawer-title{ font-weight: 800; font-size: 16px; }
+.az-drawer-sub{ opacity: .7; font-size: 12px; margin-top: 2px; }
+
+.az-icon-btn{
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.az-form{ display:grid; gap: 12px; margin-top: 12px; }
+.az-field label{ font-size: 12px; opacity: .8; display:block; margin-bottom: 6px; }
+.az-help{ font-size: 12px; opacity: .65; margin-top: 6px; }
+.az-input{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: inherit;
+  outline: none;
+}
+.az-input:focus{
+  border-color: rgba(255,255,255,.22);
+}

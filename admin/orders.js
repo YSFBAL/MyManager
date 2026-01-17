@@ -1,10 +1,10 @@
 import { requireRole } from "../shared/js/auth.js";
 import { ROLES, ORDER_STATUS } from "../shared/js/config.js";
-import { includeHTML, mountTopbar, setActiveNav } from "../shared/js/ui.js";
+import { includeHTML, mountTopbar, setActiveNav,confirmModal,toast } from "../shared/js/ui.js";
 import { listOrdersAll, getOrderDetails, updateOrderStatus } from "../shared/js/storage.js";
 import { downloadCSV } from "../shared/js/export.js";
 import { money } from "../shared/js/utils.js";
-
+import { adminDeleteOrder } from "../shared/js/storage.js";
 requireRole(ROLES.ADMIN);
 await includeHTML("#sidebar","../shared/components/sidebar-admin.html");
 await includeHTML("#navbar","../shared/components/navbar.html");
@@ -45,6 +45,8 @@ function render(){
         </select>
         <a class="az-btn" href="./invoice.html?orderId=${encodeURIComponent(o.id)}" target="_blank">Facture</a>
       </td>
+      <td><button class="az-btn danger" data-del-order="${o.id}">Supprimer</button>
+      </td>
     `;
     tbody.appendChild(tr);
     tr.querySelector(`[data-status="${o.id}"]`).value = o.status;
@@ -57,6 +59,19 @@ function render(){
       render();
     });
   });
+  tbody.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-del-order]");
+  if (!btn) return;
+
+  const id = btn.getAttribute("data-del-order");
+  const ok = window.confirm("Supprimer cette commande ?");
+  if (!ok) return;
+
+  adminDeleteOrder(id);
+  toast("Commande supprimée.", "success");
+  
+  render();
+});
 }
 
 exportBtn.addEventListener("click", ()=>{

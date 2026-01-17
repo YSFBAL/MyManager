@@ -11,7 +11,7 @@ const msg = document.getElementById("msg");
 form.addEventListener("submit", (e)=>{
   e.preventDefault();
   msg.textContent = "";
-  const fd = new FormData(form);
+  const fd = new FormData(form); 
   const email = String(fd.get("email")||"").trim();
   const password = String(fd.get("password")||"");
 

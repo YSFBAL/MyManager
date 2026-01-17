@@ -34,7 +34,7 @@ export function requireRole(role){
     return null;
   }
   return s;
-}
+} 
 
 export function login(email, password){
   const u = findUserByEmail(email);

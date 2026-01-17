@@ -169,7 +169,7 @@ export function createOrder({ userId, items }){
   setDB(db);
   return order;
 }
-
+ 
 export function listOrdersByUser(userId){
   const db = getDB();
   return db.orders
@@ -262,7 +262,7 @@ export function adminListClients(){
 }
 // ✅ Compteur persistant (évite réutilisation d'IDs après suppression)
 export function nextProductIdPersistent(){
-  const db = readDB();
+  const db = getDB();
 
   db.meta = db.meta || {};
 
@@ -277,7 +277,111 @@ export function nextProductIdPersistent(){
   }
 
   db.meta.lastProductNo += 1;
-  writeDB(db);
+  setDB(db);
 
   return `p_${db.meta.lastProductNo}`;
 }
+
+export function adminDeleteClient(userId){
+  const db = getDB();
+
+  const u = db.users.find(x => x.id === userId);
+  if (!u) throw new Error("Client introuvable");
+
+  // sécurité : ne jamais supprimer un admin
+  if (u.role === ROLES.ADMIN) throw new Error("Suppression admin interdite");
+
+  // 1) supprimer le user
+  db.users = db.users.filter(x => x.id !== userId);
+
+  // 2) supprimer son panier (si présent)
+  db.usersCart = db.usersCart || {};
+  delete db.usersCart[userId];
+
+  // 3) supprimer ses commandes + orderItems + invoices liés (optionnel mais recommandé)
+  const orderIds = (db.orders || [])
+    .filter(o => o.userId === userId)
+    .map(o => o.id);
+
+  db.orders = (db.orders || []).filter(o => o.userId !== userId);
+  db.orderItems = (db.orderItems || []).filter(oi => !orderIds.includes(oi.orderId));
+  db.invoices = (db.invoices || []).filter(inv => !orderIds.includes(inv.orderId));
+
+  setDB(db);
+  return true;
+}
+
+
+export function adminUpdateClient(userId, patch){
+  const db = getDB();
+
+  const u = db.users.find(x => x.id === userId);
+  if (!u) throw new Error("Client introuvable");
+  if (u.role !== ROLES.CLIENT) throw new Error("Ce compte n'est pas un client");
+
+  const name = String(patch.name ?? u.name).trim();
+  const email = String(patch.email ?? u.email).trim();
+
+  if (!name || !email) throw new Error("Nom et email obligatoires");
+
+  // email unique (sauf lui-même)
+  const emailLower = email.toLowerCase();
+  const conflict = db.users.some(x => x.id !== userId && String(x.email).toLowerCase() === emailLower);
+  if (conflict) throw new Error("Email déjà utilisé");
+
+  u.name = name;
+  u.email = email;
+
+  // avatar optionnel
+  if (typeof patch.avatarBase64 === "string") u.avatar = patch.avatarBase64;
+
+  // mot de passe optionnel (si fourni et non vide)
+  if (typeof patch.password === "string" && patch.password.trim() !== "") {
+    u.passwordHash = hash(patch.password);
+  }
+
+  setDB(db);
+  return u;
+}
+
+// ✅ Supprimer UNE commande (admin)
+export function adminDeleteOrder(orderId){
+  const db = getDB();
+
+  const order = (db.orders || []).find(o => o.id === orderId);
+  if (!order) throw new Error("Commande introuvable");
+
+  // (Optionnel) si tu veux remettre le stock quand on supprime la commande :
+  // restoreStockForOrder(db, orderId);
+
+  // supprimer la commande
+  db.orders = (db.orders || []).filter(o => o.id !== orderId);
+
+  // supprimer les items liés
+  db.orderItems = (db.orderItems || []).filter(oi => oi.orderId !== orderId);
+
+  // supprimer la facture liée
+  db.invoices = (db.invoices || []).filter(inv => inv.orderId !== orderId);
+
+  setDB(db);
+  return true;
+}
+
+// ✅ Supprimer SES commandes (client) : sécurité owner-check
+export function userDeleteOrder(userId, orderId){
+  const db = getDB();
+
+  const order = (db.orders || []).find(o => o.id === orderId);
+  if (!order) throw new Error("Commande introuvable");
+  if (order.userId !== userId) throw new Error("Accès refusé");
+
+  // restoreStockForOrder(db, orderId); // optionnel
+
+  db.orders = (db.orders || []).filter(o => o.id !== orderId);
+  db.orderItems = (db.orderItems || []).filter(oi => oi.orderId !== orderId);
+  db.invoices = (db.invoices || []).filter(inv => inv.orderId !== orderId);
+
+  setDB(db);
+  return true;
+}
+

@@ -1,6 +1,6 @@
 {
   "users": [
-    {
+    { 
       "id": "u_admin",
       "role": "admin",
       "name": "Admin",

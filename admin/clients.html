@@ -19,11 +19,12 @@
           <h3 style="margin:0">Clients</h3>
           <input id="q" class="az-btn" placeholder="Rechercher..." style="min-width:220px">
         </div>
+        <button id="addClient" class="az-btn primary">+ Ajouter</button>
       </div>
 
       <div class="az-card">
         <table class="az-table">
-          <thead><tr><th>Avatar</th><th>Nom</th><th>Email</th><th>Date</th></tr></thead>
+          <thead><tr><th>Avatar</th><th>Nom</th><th>Email</th><th>Date</th><th>Actions</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
@@ -31,5 +32,51 @@
   </div>
 
   <script type="module" src="./clients.js"></script>
+  <!-- ✅ Drawer Ajouter Client -->
+<div class="az-drawer" id="clientDrawer" aria-hidden="true">
+  <div class="az-drawer-backdrop" data-close></div>
+
+  <div class="az-drawer-panel">
+    <div class="az-drawer-head">
+      <div>
+        <div class="az-drawer-title" id="drawerTitle" >Ajouter un client</div>
+        <div class="az-drawer-sub">Créer un compte (ROLE_CLIENT)</div>
+      </div>
+      <button class="az-icon-btn" type="button" data-close>✕</button>
+    </div>
+
+   <form id="clientForm" class="az-form">
+  <input type="hidden" name="id" value="">
+
+  <div class="az-field">
+    <label>Nom complet</label>
+    <input class="az-input" name="name" required>
+  </div>
+
+  <div class="az-field">
+    <label>Email</label>
+    <input class="az-input" name="email" type="email" required>
+  </div>
+
+  <div class="az-field">
+    <label>Mot de passe (optionnel)</label>
+    <input class="az-input" name="password" type="password" minlength="6" placeholder="Laisser vide pour ne pas changer">
+  </div>
+
+  <div class="az-field">
+    <label>Avatar (optionnel)</label>
+    <input class="az-input" name="avatar" type="file" accept="image/*">
+    <div class="az-help">PNG/JPG</div>
+  </div>
+
+  <div class="az-row" style="justify-content:flex-end;gap:10px;margin-top:12px">
+    <button class="az-btn" type="button" data-close>Annuler</button>
+    <button class="az-btn primary" type="submit" id="btnSaveClient">Enregistrer</button>
+  </div>
+</form>
+
+  </div>
+</div>
+
 </body>
 </html>
